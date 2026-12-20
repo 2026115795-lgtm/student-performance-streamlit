@@ -1,3 +1,4 @@
+%%writefile app.py
 
 import streamlit as st
 import pandas as pd
@@ -69,14 +70,6 @@ st.markdown("""
         margin-bottom: 12px;
     }
 
-    section[data-testid="stSidebar"] {
-        background-color: #172B4D;
-    }
-
-    section[data-testid="stSidebar"] * {
-        color: white;
-    }
-
     div[data-testid="stPlotlyChart"] {
         background: white;
         border-radius: 12px;
@@ -113,46 +106,6 @@ except FileNotFoundError:
         "Please place the CSV file in the same folder as app.py."
     )
     st.stop()
-
-# ==========================================
-# SIDEBAR FILTERS
-# ==========================================
-
-st.sidebar.title("🎓 STUDENTINSIGHT")
-st.sidebar.caption("Academic Performance Dashboard")
-
-st.sidebar.markdown("---")
-st.sidebar.subheader("Dashboard Filters")
-
-def create_filter(label, column):
-    options = ["All"] + sorted(df[column].dropna().unique().tolist())
-
-    return st.sidebar.selectbox(
-        label,
-        options,
-        index=0
-    )
-
-selected_gender = create_filter("Gender", "gender")
-
-selected_race = create_filter(
-    "Race / Ethnicity",
-    "race/ethnicity"
-)
-
-selected_parent = create_filter(
-    "Parental Education",
-    "parental level of education"
-)
-
-selected_preparation = create_filter(
-    "Test Preparation",
-    "test preparation course"
-)
-
-st.sidebar.markdown("---")
-st.sidebar.caption("Student Academic Performance Analysis")
-st.sidebar.caption("DSC651 | Data Analytics")
 
 # ==========================================
 # APPLY FILTERS
@@ -196,6 +149,65 @@ st.markdown(
     '</div>',
     unsafe_allow_html=True
 )
+
+# ==========================================
+# TOP DASHBOARD FILTERS
+# ==========================================
+
+st.markdown(
+    '<div class="section-title">Dashboard Filters</div>',
+    unsafe_allow_html=True
+)
+
+filter1, filter2, filter3, filter4 = st.columns(4)
+
+def create_filter(column, label):
+    options = ["All"] + sorted(df[column].dropna().unique().tolist())
+    return st.selectbox(label, options, index=0)
+
+with filter1:
+    selected_gender = create_filter("gender", "Gender")
+
+with filter2:
+    selected_race = create_filter("race/ethnicity", "Race / Ethnicity")
+
+with filter3:
+    selected_parent = create_filter(
+        "parental level of education", "Parental Education"
+    )
+
+with filter4:
+    selected_preparation = create_filter(
+        "test preparation course", "Test Preparation"
+    )
+
+st.markdown("")
+
+# ==========================================
+# APPLY FILTERS
+# ==========================================
+
+filtered_df = df.copy()
+
+if selected_gender != "All":
+    filtered_df = filtered_df[
+        filtered_df["gender"] == selected_gender
+    ]
+
+if selected_race != "All":
+    filtered_df = filtered_df[
+        filtered_df["race/ethnicity"] == selected_race
+    ]
+
+if selected_parent != "All":
+    filtered_df = filtered_df[
+        filtered_df["parental level of education"] == selected_parent
+    ]
+
+if selected_preparation != "All":
+    filtered_df = filtered_df[
+        filtered_df["test preparation course"] == selected_preparation
+    ]
 
 # ==========================================
 # KPI CARDS
