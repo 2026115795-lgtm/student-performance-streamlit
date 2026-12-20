@@ -14,67 +14,127 @@ st.set_page_config(
 )
 
 # ==========================================
-# CUSTOM CSS
+# CUSTOM CSS - NAVY, WHITE & SOFT BLUE
 # ==========================================
 
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #F4F7FB;
-    }
 
-    h1, h2, h3 {
-        color: #172B4D;
-    }
+/* Main background */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: #F4F7FB !important;
+    color: #172B4D !important;
+}
 
-    .main-title {
-        font-size: 32px;
-        font-weight: 800;
-        color: #172B4D;
-        margin-bottom: 5px;
-    }
+/* Header */
+[data-testid="stHeader"] {
+    background-color: #F4F7FB !important;
+}
 
-    .subtitle {
-        color: #718096;
-        font-size: 15px;
-        margin-bottom: 25px;
-    }
+/* General text */
+html, body, p, span, label,
+.stMarkdown, .stText,
+[data-testid="stCaptionContainer"] {
+    color: #243B5A !important;
+}
 
-    .kpi-card {
-        background: white;
-        padding: 22px;
-        border-radius: 14px;
-        border: 1px solid #E3EAF3;
-        box-shadow: 0 3px 12px rgba(30, 50, 80, 0.05);
-    }
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #172B4D !important;
+}
 
-    .kpi-title {
-        color: #718096;
-        font-size: 14px;
-        font-weight: 600;
-    }
+/* Main title */
+.main-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #172B4D !important;
+    margin-bottom: 5px;
+}
 
-    .kpi-value {
-        color: #172B4D;
-        font-size: 30px;
-        font-weight: 800;
-        margin-top: 8px;
-    }
+/* Subtitle */
+.subtitle {
+    color: #52657F !important;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
 
-    .section-title {
-        color: #172B4D;
-        font-size: 19px;
-        font-weight: 700;
-        margin-bottom: 12px;
-    }
+/* Section title */
+.section-title {
+    color: #172B4D !important;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
 
-    div[data-testid="stPlotlyChart"] {
-        background: white;
-        border-radius: 12px;
-        padding: 8px;
-    }
+/* Filter labels */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+.stSelectbox label {
+    color: #172B4D !important;
+    font-weight: 700 !important;
+}
+
+/* Dropdown background */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #B8C7D9 !important;
+    border-radius: 9px !important;
+}
+
+/* Dropdown text */
+div[data-baseweb="select"] * {
+    color: #172B4D !important;
+}
+
+/* Dropdown options */
+ul[role="listbox"],
+li[role="option"] {
+    background-color: #FFFFFF !important;
+    color: #172B4D !important;
+}
+
+/* KPI cards */
+.kpi-card {
+    background: #FFFFFF;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #D7E1ED;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.07);
+}
+
+/* KPI title */
+.kpi-title {
+    color: #52657F !important;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* KPI value */
+.kpi-value {
+    color: #172B4D !important;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* Chart containers */
+div[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #E0E7F0;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+/* Alerts */
+[data-testid="stAlert"] * {
+    color: #172B4D !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # ==========================================
 # LOAD DATASET
@@ -82,6 +142,7 @@ st.markdown("""
 
 @st.cache_data
 def load_data():
+
     file_path = Path(__file__).parent / "StudentsPerformance.csv"
 
     data = pd.read_csv(file_path)
@@ -99,18 +160,23 @@ try:
     df = load_data()
 
 except FileNotFoundError:
+
     st.error(
         "StudentsPerformance.csv was not found. "
         "Please place the CSV file in the same folder as app.py."
     )
+
     st.stop()
+
 
 # ==========================================
 # HEADER
 # ==========================================
 
 st.markdown(
-    '<div class="main-title">Student Academic Performance Analysis</div>',
+    '<div class="main-title">'
+    'Student Academic Performance Analysis'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -121,6 +187,7 @@ st.markdown(
     '</div>',
     unsafe_allow_html=True
 )
+
 
 # ==========================================
 # TOP DASHBOARD FILTERS
@@ -133,27 +200,44 @@ st.markdown(
 
 filter1, filter2, filter3, filter4 = st.columns(4)
 
+
 def create_filter(column, label):
-    options = ["All"] + sorted(df[column].dropna().unique().tolist())
-    return st.selectbox(label, options, index=0)
+
+    options = ["All"] + sorted(
+        df[column].dropna().unique().tolist()
+    )
+
+    return st.selectbox(
+        label,
+        options,
+        index=0
+    )
+
 
 with filter1:
-    selected_gender = create_filter("gender", "Gender")
+    selected_gender = create_filter(
+        "gender", "Gender"
+    )
 
 with filter2:
-    selected_race = create_filter("race/ethnicity", "Race / Ethnicity")
+    selected_race = create_filter(
+        "race/ethnicity", "Race / Ethnicity"
+    )
 
 with filter3:
     selected_parent = create_filter(
-        "parental level of education", "Parental Education"
+        "parental level of education",
+        "Parental Education"
     )
 
 with filter4:
     selected_preparation = create_filter(
-        "test preparation course", "Test Preparation"
+        "test preparation course",
+        "Test Preparation"
     )
 
 st.markdown("")
+
 
 # ==========================================
 # APPLY FILTERS
@@ -162,24 +246,34 @@ st.markdown("")
 filtered_df = df.copy()
 
 if selected_gender != "All":
+
     filtered_df = filtered_df[
         filtered_df["gender"] == selected_gender
     ]
 
+
 if selected_race != "All":
+
     filtered_df = filtered_df[
         filtered_df["race/ethnicity"] == selected_race
     ]
 
+
 if selected_parent != "All":
+
     filtered_df = filtered_df[
-        filtered_df["parental level of education"] == selected_parent
+        filtered_df["parental level of education"]
+        == selected_parent
     ]
 
+
 if selected_preparation != "All":
+
     filtered_df = filtered_df[
-        filtered_df["test preparation course"] == selected_preparation
+        filtered_df["test preparation course"]
+        == selected_preparation
     ]
+
 
 # ==========================================
 # KPI CARDS
@@ -188,13 +282,19 @@ if selected_preparation != "All":
 total_students = len(filtered_df)
 
 if total_students > 0:
+
     average_math = filtered_df["math score"].mean()
+
     average_reading = filtered_df["reading score"].mean()
+
     average_writing = filtered_df["writing score"].mean()
+
 else:
+
     average_math = 0
     average_reading = 0
     average_writing = 0
+
 
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
 
@@ -205,8 +305,11 @@ kpi_data = [
     (kpi4, "AVERAGE WRITING SCORE", f"{average_writing:.2f}")
 ]
 
+
 for column, title, value in kpi_data:
+
     with column:
+
         st.markdown(f"""
         <div class="kpi-card">
             <div class="kpi-title">{title}</div>
@@ -214,33 +317,86 @@ for column, title, value in kpi_data:
         </div>
         """, unsafe_allow_html=True)
 
+
 st.markdown("")
+
 
 # ==========================================
 # EMPTY DATA CHECK
 # ==========================================
 
 if filtered_df.empty:
+
     st.warning("No students match the selected filters.")
+
     st.stop()
+
+
+# ==========================================
+# COMMON CHART STYLE
+# ==========================================
+
+chart_colors = ["#4267A9", "#69A6C8", "#91B7D8"]
+
+def style_chart(fig, height=350):
+
+    fig.update_layout(
+        height=height,
+        margin=dict(t=30, b=20),
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#172B4D",
+            size=13
+        ),
+        xaxis=dict(
+            tickfont=dict(color="#172B4D"),
+            title_font=dict(color="#172B4D"),
+            gridcolor="#E8EEF5",
+            zerolinecolor="#D7E1ED"
+        ),
+        yaxis=dict(
+            tickfont=dict(color="#172B4D"),
+            title_font=dict(color="#172B4D"),
+            gridcolor="#E8EEF5",
+            zerolinecolor="#D7E1ED"
+        ),
+        legend=dict(
+            font=dict(color="#172B4D")
+        )
+    )
+
+    return fig
+
 
 # ==========================================
 # CHART 1: AVERAGE SCORE BY SUBJECT
 # ==========================================
 
 st.markdown(
-    '<div class="section-title">Academic Performance Overview</div>',
+    '<div class="section-title">'
+    'Academic Performance Overview'
+    '</div>',
     unsafe_allow_html=True
 )
 
 subject_average = pd.DataFrame({
-    "Subject": ["Mathematics", "Reading", "Writing"],
+
+    "Subject": [
+        "Mathematics",
+        "Reading",
+        "Writing"
+    ],
+
     "Average Score": [
         filtered_df["math score"].mean(),
         filtered_df["reading score"].mean(),
         filtered_df["writing score"].mean()
     ]
+
 })
+
 
 fig1 = px.bar(
     subject_average,
@@ -248,31 +404,36 @@ fig1 = px.bar(
     y="Average Score",
     text_auto=".2f",
     color="Subject",
-    color_discrete_sequence=["#4267A9", "#69A6C8", "#91B7D8"]
+    color_discrete_sequence=chart_colors
 )
 
 fig1.update_layout(
     showlegend=False,
-    yaxis_range=[0, 100],
-    height=350,
-    margin=dict(t=30, b=20),
-    plot_bgcolor="white",
-    paper_bgcolor="white"
+    yaxis_range=[0, 100]
 )
+
+fig1 = style_chart(fig1)
 
 fig1.update_traces(
     textposition="outside",
-    marker_line_width=0
+    marker_line_width=0,
+    textfont=dict(color="#172B4D")
 )
 
-st.plotly_chart(fig1, use_container_width=True)
+st.plotly_chart(
+    fig1,
+    use_container_width=True
+)
+
 
 # ==========================================
 # CHART 2: PERFORMANCE BY GENDER
 # ==========================================
 
 st.markdown(
-    '<div class="section-title">Performance by Gender</div>',
+    '<div class="section-title">'
+    'Performance by Gender'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -280,17 +441,22 @@ gender_data = filtered_df.groupby("gender")[
     ["math score", "reading score", "writing score"]
 ].mean().reset_index()
 
+
 gender_data = gender_data.melt(
     id_vars="gender",
     var_name="Subject",
     value_name="Average Score"
 )
 
+
 gender_data["Subject"] = gender_data["Subject"].map({
+
     "math score": "Mathematics",
     "reading score": "Reading",
     "writing score": "Writing"
+
 })
+
 
 fig2 = px.bar(
     gender_data,
@@ -299,7 +465,7 @@ fig2 = px.bar(
     color="Subject",
     barmode="group",
     text_auto=".2f",
-    color_discrete_sequence=["#4267A9", "#69A6C8", "#91B7D8"],
+    color_discrete_sequence=chart_colors,
     labels={
         "gender": "Gender",
         "Average Score": "Average Score"
@@ -307,23 +473,30 @@ fig2 = px.bar(
 )
 
 fig2.update_layout(
-    yaxis_range=[0, 100],
-    height=350,
-    margin=dict(t=30, b=20),
-    plot_bgcolor="white",
-    paper_bgcolor="white"
+    yaxis_range=[0, 100]
 )
 
-fig2.update_traces(textposition="outside")
+fig2 = style_chart(fig2)
 
-st.plotly_chart(fig2, use_container_width=True)
+fig2.update_traces(
+    textposition="outside",
+    textfont=dict(color="#172B4D")
+)
+
+st.plotly_chart(
+    fig2,
+    use_container_width=True
+)
+
 
 # ==========================================
 # CHART 3: TEST PREPARATION IMPACT
 # ==========================================
 
 st.markdown(
-    '<div class="section-title">Performance by Test Preparation Course</div>',
+    '<div class="section-title">'
+    'Performance by Test Preparation Course'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -333,17 +506,22 @@ preparation_data = filtered_df.groupby(
     ["math score", "reading score", "writing score"]
 ].mean().reset_index()
 
+
 preparation_data = preparation_data.melt(
     id_vars="test preparation course",
     var_name="Subject",
     value_name="Average Score"
 )
 
+
 preparation_data["Subject"] = preparation_data["Subject"].map({
+
     "math score": "Mathematics",
     "reading score": "Reading",
     "writing score": "Writing"
+
 })
+
 
 fig3 = px.bar(
     preparation_data,
@@ -352,7 +530,7 @@ fig3 = px.bar(
     color="Subject",
     barmode="group",
     text_auto=".2f",
-    color_discrete_sequence=["#4267A9", "#69A6C8", "#91B7D8"],
+    color_discrete_sequence=chart_colors,
     labels={
         "test preparation course": "Test Preparation",
         "Average Score": "Average Score"
@@ -360,23 +538,30 @@ fig3 = px.bar(
 )
 
 fig3.update_layout(
-    yaxis_range=[0, 100],
-    height=350,
-    margin=dict(t=30, b=20),
-    plot_bgcolor="white",
-    paper_bgcolor="white"
+    yaxis_range=[0, 100]
 )
 
-fig3.update_traces(textposition="outside")
+fig3 = style_chart(fig3)
 
-st.plotly_chart(fig3, use_container_width=True)
+fig3.update_traces(
+    textposition="outside",
+    textfont=dict(color="#172B4D")
+)
+
+st.plotly_chart(
+    fig3,
+    use_container_width=True
+)
+
 
 # ==========================================
 # CHART 4: PARENTAL EDUCATION LEVEL
 # ==========================================
 
 st.markdown(
-    '<div class="section-title">Performance by Parental Education Level</div>',
+    '<div class="section-title">'
+    'Performance by Parental Education Level'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -386,17 +571,22 @@ parent_data = filtered_df.groupby(
     ["math score", "reading score", "writing score"]
 ].mean().reset_index()
 
+
 parent_data = parent_data.melt(
     id_vars="parental level of education",
     var_name="Subject",
     value_name="Average Score"
 )
 
+
 parent_data["Subject"] = parent_data["Subject"].map({
+
     "math score": "Mathematics",
     "reading score": "Reading",
     "writing score": "Writing"
+
 })
+
 
 fig4 = px.bar(
     parent_data,
@@ -405,7 +595,7 @@ fig4 = px.bar(
     color="Subject",
     barmode="group",
     orientation="h",
-    color_discrete_sequence=["#4267A9", "#69A6C8", "#91B7D8"],
+    color_discrete_sequence=chart_colors,
     labels={
         "parental level of education": "Parental Education Level",
         "Average Score": "Average Score"
@@ -413,30 +603,44 @@ fig4 = px.bar(
 )
 
 fig4.update_layout(
-    xaxis_range=[0, 100],
-    height=450,
-    margin=dict(t=30, b=20),
-    plot_bgcolor="white",
-    paper_bgcolor="white"
+    xaxis_range=[0, 100]
 )
 
-st.plotly_chart(fig4, use_container_width=True)
+fig4 = style_chart(fig4, height=450)
+
+st.plotly_chart(
+    fig4,
+    use_container_width=True
+)
+
 
 # ==========================================
 # CHART 5: MATHEMATICS SCORE DISTRIBUTION
 # ==========================================
 
 st.markdown(
-    '<div class="section-title">Mathematics Score Distribution</div>',
+    '<div class="section-title">'
+    'Mathematics Score Distribution'
+    '</div>',
     unsafe_allow_html=True
 )
 
 score_bins = list(range(0, 101, 10))
 
+
 score_labels = [
-    "0–9", "10–19", "20–29", "30–39", "40–49",
-    "50–59", "60–69", "70–79", "80–89", "90–100"
+    "0–9",
+    "10–19",
+    "20–29",
+    "30–39",
+    "40–49",
+    "50–59",
+    "60–69",
+    "70–79",
+    "80–89",
+    "90–100"
 ]
+
 
 math_distribution = pd.cut(
     filtered_df["math score"],
@@ -445,7 +649,12 @@ math_distribution = pd.cut(
     include_lowest=True
 ).value_counts(sort=False).reset_index()
 
-math_distribution.columns = ["Score Range", "Number of Students"]
+
+math_distribution.columns = [
+    "Score Range",
+    "Number of Students"
+]
+
 
 fig5 = px.bar(
     math_distribution,
@@ -455,19 +664,19 @@ fig5 = px.bar(
     color_discrete_sequence=["#4267A9"]
 )
 
-fig5.update_layout(
-    height=350,
-    margin=dict(t=30, b=20),
-    plot_bgcolor="white",
-    paper_bgcolor="white"
-)
+fig5 = style_chart(fig5)
 
 fig5.update_traces(
     textposition="outside",
-    marker_line_width=0
+    marker_line_width=0,
+    textfont=dict(color="#172B4D")
 )
 
-st.plotly_chart(fig5, use_container_width=True)
+st.plotly_chart(
+    fig5,
+    use_container_width=True
+)
+
 
 # ==========================================
 # FOOTER
@@ -476,8 +685,15 @@ st.plotly_chart(fig5, use_container_width=True)
 st.markdown("---")
 
 st.markdown(
-    "<div style='text-align:center;color:#718096;font-size:13px;'>"
-    "Student Academic Performance Analysis | DSC651"
-    "</div>",
+    """
+    <div style="
+        text-align:center;
+        color:#52657F;
+        font-size:13px;
+        padding:10px;
+    ">
+        Student Academic Performance Analysis | DSC651
+    </div>
+    """,
     unsafe_allow_html=True
 )
