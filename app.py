@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -14,7 +15,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# CUSTOM CSS - NAVY, WHITE & SOFT BLUE
+# BLUE MONOCHROME THEME
 # ==========================================
 
 st.markdown("""
@@ -24,25 +25,19 @@ st.markdown("""
 .stApp,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"] {
-    background-color: #F4F7FB !important;
+    background-color: #EDF3FA !important;
     color: #172B4D !important;
 }
 
 /* Header */
 [data-testid="stHeader"] {
-    background-color: #F4F7FB !important;
+    background-color: #EDF3FA !important;
 }
 
 /* General text */
 html, body, p, span, label,
-.stMarkdown, .stText,
-[data-testid="stCaptionContainer"] {
-    color: #243B5A !important;
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-    color: #172B4D !important;
+.stMarkdown, .stText {
+    color: #294C7A;
 }
 
 /* Main title */
@@ -55,7 +50,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Subtitle */
 .subtitle {
-    color: #52657F !important;
+    color: #6489C4 !important;
     font-size: 15px;
     margin-bottom: 25px;
 }
@@ -70,17 +65,16 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Filter labels */
 [data-testid="stWidgetLabel"] p,
-[data-testid="stWidgetLabel"] label,
-.stSelectbox label {
-    color: #172B4D !important;
+[data-testid="stWidgetLabel"] label {
+    color: #294C7A !important;
     font-weight: 700 !important;
 }
 
-/* Dropdown background */
+/* Dropdown */
 div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
-    border: 1px solid #B8C7D9 !important;
-    border-radius: 9px !important;
+    border: 1px solid #8EABD4 !important;
+    border-radius: 10px !important;
 }
 
 /* Dropdown text */
@@ -88,7 +82,7 @@ div[data-baseweb="select"] * {
     color: #172B4D !important;
 }
 
-/* Dropdown options */
+/* Dropdown menu */
 ul[role="listbox"],
 li[role="option"] {
     background-color: #FFFFFF !important;
@@ -97,39 +91,90 @@ li[role="option"] {
 
 /* KPI cards */
 .kpi-card {
-    background: #FFFFFF;
-    padding: 22px;
-    border-radius: 14px;
-    border: 1px solid #D7E1ED;
-    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.07);
+    padding: 23px;
+    border-radius: 15px;
+    min-height: 125px;
+    box-shadow: 0 4px 12px rgba(23, 43, 77, 0.10);
+    border: 1px solid rgba(255,255,255,0.5);
 }
 
-/* KPI title */
+.kpi-card-1 {
+    background: #172B4D;
+}
+
+.kpi-card-2 {
+    background: #294C7A;
+}
+
+.kpi-card-3 {
+    background: #6489C4;
+}
+
+.kpi-card-4 {
+    background: #C1D3EA;
+}
+
+/* KPI text */
 .kpi-title {
-    color: #52657F !important;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-/* KPI value */
 .kpi-value {
-    color: #172B4D !important;
     font-size: 30px;
     font-weight: 800;
-    margin-top: 8px;
+    margin-top: 9px;
 }
 
-/* Chart containers */
+/* KPI individual text colours */
+.kpi-card-1 .kpi-title,
+.kpi-card-1 .kpi-value,
+.kpi-card-2 .kpi-title,
+.kpi-card-2 .kpi-value {
+    color: #FFFFFF !important;
+}
+
+.kpi-card-3 .kpi-title,
+.kpi-card-3 .kpi-value {
+    color: #FFFFFF !important;
+}
+
+.kpi-card-4 .kpi-title,
+.kpi-card-4 .kpi-value {
+    color: #172B4D !important;
+}
+
+/* Chart container */
 div[data-testid="stPlotlyChart"] {
     background: #FFFFFF;
-    border: 1px solid #E0E7F0;
-    border-radius: 12px;
-    padding: 8px;
+    border: 1px solid #DCE7F5;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 3px 10px rgba(23, 43, 77, 0.05);
 }
 
 /* Alerts */
 [data-testid="stAlert"] * {
     color: #172B4D !important;
+}
+
+/* Footer */
+.footer-text {
+    color: #6489C4 !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 24px;
+    }
+
+    .kpi-value {
+        font-size: 24px;
+    }
 }
 
 </style>
@@ -190,7 +235,7 @@ st.markdown(
 
 
 # ==========================================
-# TOP DASHBOARD FILTERS
+# DASHBOARD FILTERS
 # ==========================================
 
 st.markdown(
@@ -235,6 +280,7 @@ with filter4:
         "test preparation course",
         "Test Preparation"
     )
+
 
 st.markdown("")
 
@@ -299,19 +345,19 @@ else:
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
 
 kpi_data = [
-    (kpi1, "TOTAL STUDENTS", f"{total_students:,}"),
-    (kpi2, "AVERAGE MATH SCORE", f"{average_math:.2f}"),
-    (kpi3, "AVERAGE READING SCORE", f"{average_reading:.2f}"),
-    (kpi4, "AVERAGE WRITING SCORE", f"{average_writing:.2f}")
+    (kpi1, "TOTAL STUDENTS", f"{total_students:,}", "kpi-card-1"),
+    (kpi2, "AVERAGE MATH SCORE", f"{average_math:.2f}", "kpi-card-2"),
+    (kpi3, "AVERAGE READING SCORE", f"{average_reading:.2f}", "kpi-card-3"),
+    (kpi4, "AVERAGE WRITING SCORE", f"{average_writing:.2f}", "kpi-card-4")
 ]
 
 
-for column, title, value in kpi_data:
+for column, title, value, card_class in kpi_data:
 
     with column:
 
         st.markdown(f"""
-        <div class="kpi-card">
+        <div class="kpi-card {card_class}">
             <div class="kpi-title">{title}</div>
             <div class="kpi-value">{value}</div>
         </div>
@@ -333,10 +379,18 @@ if filtered_df.empty:
 
 
 # ==========================================
-# COMMON CHART STYLE
+# CHART COLOUR PALETTE
 # ==========================================
 
-chart_colors = ["#4267A9", "#69A6C8", "#91B7D8"]
+chart_colors = [
+    "#294C7A",
+    "#4267A9",
+    "#6489C4",
+    "#8EABD4",
+    "#AFC5E2",
+    "#C1D3EA"
+]
+
 
 def style_chart(fig, height=350):
 
@@ -351,19 +405,19 @@ def style_chart(fig, height=350):
             size=13
         ),
         xaxis=dict(
-            tickfont=dict(color="#172B4D"),
+            tickfont=dict(color="#294C7A"),
             title_font=dict(color="#172B4D"),
-            gridcolor="#E8EEF5",
-            zerolinecolor="#D7E1ED"
+            gridcolor="#E4ECF6",
+            zerolinecolor="#DCE7F5"
         ),
         yaxis=dict(
-            tickfont=dict(color="#172B4D"),
+            tickfont=dict(color="#294C7A"),
             title_font=dict(color="#172B4D"),
-            gridcolor="#E8EEF5",
-            zerolinecolor="#D7E1ED"
+            gridcolor="#E4ECF6",
+            zerolinecolor="#DCE7F5"
         ),
         legend=dict(
-            font=dict(color="#172B4D")
+            font=dict(color="#294C7A")
         )
     )
 
@@ -404,7 +458,11 @@ fig1 = px.bar(
     y="Average Score",
     text_auto=".2f",
     color="Subject",
-    color_discrete_sequence=chart_colors
+    color_discrete_sequence=[
+        "#294C7A",
+        "#6489C4",
+        "#AFC5E2"
+    ]
 )
 
 fig1.update_layout(
@@ -465,7 +523,11 @@ fig2 = px.bar(
     color="Subject",
     barmode="group",
     text_auto=".2f",
-    color_discrete_sequence=chart_colors,
+    color_discrete_sequence=[
+        "#294C7A",
+        "#6489C4",
+        "#AFC5E2"
+    ],
     labels={
         "gender": "Gender",
         "Average Score": "Average Score"
@@ -530,7 +592,11 @@ fig3 = px.bar(
     color="Subject",
     barmode="group",
     text_auto=".2f",
-    color_discrete_sequence=chart_colors,
+    color_discrete_sequence=[
+        "#294C7A",
+        "#6489C4",
+        "#AFC5E2"
+    ],
     labels={
         "test preparation course": "Test Preparation",
         "Average Score": "Average Score"
@@ -595,7 +661,11 @@ fig4 = px.bar(
     color="Subject",
     barmode="group",
     orientation="h",
-    color_discrete_sequence=chart_colors,
+    color_discrete_sequence=[
+        "#294C7A",
+        "#6489C4",
+        "#AFC5E2"
+    ],
     labels={
         "parental level of education": "Parental Education Level",
         "Average Score": "Average Score"
@@ -686,12 +756,7 @@ st.markdown("---")
 
 st.markdown(
     """
-    <div style="
-        text-align:center;
-        color:#52657F;
-        font-size:13px;
-        padding:10px;
-    ">
+    <div class="footer-text">
         Student Academic Performance Analysis | DSC651
     </div>
     """,
