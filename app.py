@@ -106,32 +106,6 @@ except FileNotFoundError:
     st.stop()
 
 # ==========================================
-# APPLY FILTERS
-# ==========================================
-
-filtered_df = df.copy()
-
-if selected_gender != "All":
-    filtered_df = filtered_df[
-        filtered_df["gender"] == selected_gender
-    ]
-
-if selected_race != "All":
-    filtered_df = filtered_df[
-        filtered_df["race/ethnicity"] == selected_race
-    ]
-
-if selected_parent != "All":
-    filtered_df = filtered_df[
-        filtered_df["parental level of education"] == selected_parent
-    ]
-
-if selected_preparation != "All":
-    filtered_df = filtered_df[
-        filtered_df["test preparation course"] == selected_preparation
-    ]
-
-# ==========================================
 # HEADER
 # ==========================================
 
